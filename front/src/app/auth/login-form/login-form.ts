@@ -85,7 +85,7 @@ export class LoginForm {
               this.messageService.add({ severity: 'success', summary: 'Saved successfully', detail: data.detail });
               this.authService.saveToken(data.access_token)
               // redirect
-              this.router.navigate(['/home/employees']);
+              this.router.navigate(['/home/dashboard']);
             }
             else{
               this.messageService.add({ severity: 'error', summary: 'Something went wrong', detail: data.detail });

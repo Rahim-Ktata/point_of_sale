@@ -22,10 +22,14 @@ import { EditEmpForm } from '../edit-emp-form/edit-emp-form';
 import { EmployeeService } from '../../services/employee_service/employee-service';
 import { DeleteEmp } from '../delete-emp/delete-emp';
 import { MatchyComp } from '../matchy-comp/matchy-comp';
+import { TagModule } from 'primeng/tag';
+
+
 
 
 @Component({
   imports: [
+    TagModule,
     ToastModule,
     FormsModule,
     LabelModule,

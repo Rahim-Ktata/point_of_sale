@@ -1,0 +1,8 @@
+th{
+    background-color: var(--p-surface-100) !important;
+    /* background-color: 'light-dark({primary.800}, {primary.200})' !important; */
+}
+.my-app-dark{
+
+    /* background-color: var(--p-surface-700) !important; */
+}

@@ -284,7 +284,7 @@ def validate_employees_data_and_upload(employees: list, background_tasks: Backgr
 
     return schemas.EmployeeUploadResponse(
         detail="Employees uploaded successfully",
-        status_code=201
+        status_code=200
     )
 
 

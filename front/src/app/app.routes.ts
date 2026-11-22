@@ -31,7 +31,7 @@ export const routes: Routes = [
     { 
         path: '', 
         redirectTo: () => {
-             const token = localStorage.getItem('token');
+            const token = localStorage.getItem('token');
             console.log(token);
             return token ? '/home/dashboard' : '/auth/login';
         }, 
@@ -45,8 +45,6 @@ export const routes: Routes = [
     {path: 'auth/reset_pswd', component: ResetPswd},
     {path: 'auth/activate_account', component: ActivateAccount},
     {path: 'auth/access', component: AccessDenied},
-
-    {path: 'side_bar', component: SideBar},
 
     {path: 'home', component: SideBar, 
         children: [

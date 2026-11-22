@@ -8,8 +8,9 @@ router = APIRouter(
 )
 
 @router.post("/add_employee", response_model=schemas.EmployeePublic)
-async def add_employee(employee: schemas.EmployeeCreate, db: DbDep, current_emp: OauthDep):
-# async def add_employee(employee: schemas.EmployeeCreate, db: DbDep):
+# auth removed for this endpoint for devlopement and testing
+# async def add_employee(employee: schemas.EmployeeCreate, db: DbDep, current_emp: OauthDep):
+async def add_employee(employee: schemas.EmployeeCreate, db: DbDep):
     return await crud.create_employee(db= db, employee= employee)
 
 

@@ -31,4 +31,5 @@ export class EmployeeService {
   bulkUploadEmployees(entry:MatchyUploadEntry){
     return this.http.post<EmployeeUploadResponse>(back_base_url + "employees_bulk_upload",entry)
   }
+  
 }

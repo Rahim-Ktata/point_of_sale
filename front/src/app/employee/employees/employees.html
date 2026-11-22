@@ -1,15 +1,6 @@
 <p-toast />
 <app-matchy-comp></app-matchy-comp>
 
-<button type="button" pButton size="small" (click)="addEmp()">
-    <svg data-p-icon="plus" ></svg>
-    Add employee
-</button>
-<button type="button" (click)="importEmployees()" pButton size="small">
-    <svg data-p-icon="plus" ></svg>
-    Import employees
-</button>
-
 <!-- [()] banana in box is two way binding, the data shared between parent & child -->
 <app-add-emp-form (notify)="onNotify()" [(loading)]="loading" [(showAddEmpDialog)]="showAddEmpDialog"></app-add-emp-form>
 <app-edit-emp-form (notify)="onNotify()" [(loading)]="loading" [empCurData]="empCurData" [(showEditEmpDialog)]="showEditEmpDialog"></app-edit-emp-form>
@@ -17,79 +8,30 @@
 <app-matchy-comp (notify)="onNotify()" [(loading)]="loading" [(showImportEmpsDialog)]="showImportEmpsDialog"></app-matchy-comp>
 
 
-<!-- @if (showAddEmpDialog){
-    <div class="flex justify-center">
-        <p-dialog [(visible)]="showAddEmpDialog" [modal]="true" header="Edit Employee" [style]="{ width: '24rem' }">
-            <div class="flex flex-col gap-4">
-                <div class="flex flex-col gap-1.5">
+<!-- <div class="mb-4">
+    <span class="font-semibold text-2xl">Employees</span>
+</div> -->
 
-                    <app-add-emp-form></app-add-emp-form>
-
-
-                </div>
-            </div>
-
-            <ng-template #footer>
-                <button type="button" pButton severity="secondary" variant="outlined" (click)="showAddEmpDialog = false">Cancel</button>
-                <button type="button" pButton (click)="commitEditEmpChanges()">Save</button>
-            </ng-template>
-        </p-dialog>
-    </div>
-} -->
-
-
-<!-- @if (showEditEmpDialog){
-    <div class="flex justify-center">
-        <p-dialog [(visible)]="showEditEmpDialog" [modal]="true" header="Edit Employee" [style]="{ width: '24rem' }">
-            <div class="flex flex-col gap-4">
-                <div class="flex flex-col gap-1.5">
-                    <label pLabel for="first_name">First name</label>
-                    <input pInputText id="first_name" [(ngModel)]="EmpEditedData.first_name" />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                    <label pLabel for="last_name">Last name</label>
-                    <input pInputText id="last_name" [(ngModel)]="EmpEditedData.last_name" />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                    <label pLabel for="address">Address</label>
-                    <input pInputText id="address" [(ngModel)]="EmpEditedData.address" />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                    <label pLabel for="cnss_number">Cass number</label>
-                    <input pInputText id="cnss_number" [(ngModel)]="EmpEditedData.cnss_number" />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                    <label pLabel for="gender">Gender</label>
-                    <input pInputText id="gender" [(ngModel)]="EmpEditedData.gender" />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                    <label pLabel for="phone">Phone number</label>
-                    <input pInputText id="phone" [(ngModel)]="EmpEditedData.phone_number" />
-                </div>
-                <div class="flex flex-col gap-1.5">
-                    <label pLabel for="roles">Roles</label>
-                    <input pInputText id="roles" [(ngModel)]="EmpEditedData.roles" />
-                </div>
-            </div>
-
-
-            <ng-template #footer>
-                <button type="button" pButton severity="secondary" variant="outlined" (click)="showEditEmpDialog = false">Cancel</button>
-                <button type="button" pButton (click)="commitEditEmpChanges()">Save</button>
-            </ng-template>
-        </p-dialog>
-    </div>
-} -->
-
-
-
-<div class="flex flex-wrap gap-4">
+<h1 class="text-surface-700 dark:text-surface-0 font-semibold text-2xl lg:text-4xl mb-4">Employees</h1>
+<div class="flex justify-between mb-4">
     <p-iconfield>
         <p-inputicon>
             <svg data-p-icon="search" ></svg>
         </p-inputicon>
         <input [formControl]="nameCtrl" pInputText placeholder="Employee name">
     </p-iconfield>
+
+    <div class="flex gap-3">
+        <button type="button" pButton size="small" (click)="addEmp()">
+            <svg data-p-icon="plus" ></svg>
+            Add employee
+        </button>
+
+        <button type="button" (click)="importEmployees()" pButton size="small">
+            <svg data-p-icon="plus" ></svg>
+            Import employees
+        </button>
+    </div>
 </div>
 
 
@@ -104,25 +46,24 @@
     scrollHeight="400px"
     [showCurrentPageReport]="true"
     currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-    [paginator]="true" [rows]="10" [rowsPerPageOptions]="[5, 10, 20]"
+    [paginator]="!loading()" [rows]="5" [rowsPerPageOptions]="[5, 10, 20]"
     (onPage)="pageChange($event)"
 >
 
-    <ng-template #header>
-        <tr>
+    <ng-template #header >
+        <tr >
+            <!-- <div class="bg-surface-500"> -->
             <!-- <th pSortableColumn="number">
                 <div class="flex items-center gap-2">
                     Number
                     <p-sort-icon field="number" />
                 </div>
             </th> -->
-            <th>Number</th>
-            <th>Name</th>
-            <th>Phone</th>
-            <th>Email</th>
-            <th>Job Position</th>
-            <th>Edit</th>
-            <th>Delete</th>
+            <th style="width: 25%" >Name</th>
+            <th style="width: 20%">Title</th>
+            <th style="width: 25%">Email</th>
+            <th style="width: 15%">Account</th>
+            <th style="width: 15%">Actions</th>
         </tr>
     </ng-template>
 
@@ -130,19 +71,14 @@
         @if (loading()) {
             @for (item of [1, 2, 3, 4, 5]; track item) {
                 <tr>
-                    <td><p-skeleton width="2rem" height="1rem" borderRadius="16px" /></td>
-                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
-                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="10rem" height="1rem" borderRadius="16px" /></td>
                     <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
                     <td><p-skeleton width="8rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
                     <td>
-                        <div class="flex items-center justify-center">
-                            <p-skeleton width="2.2rem" height="2.2rem" borderRadius="100px" />
-                        </div>
-                    </td>
-                    <td>
-                        <div class="flex items-center justify-center">
-                            <p-skeleton width="2.2rem" height="2.2rem" borderRadius="100px" />
+                        <div class=" flex gap-2 p-[1px]">
+                            <p-skeleton width="2.3rem" height="2.3rem" borderRadius="4px" />
+                            <p-skeleton width="2.2rem" height="2.2rem" borderRadius="4px" />
                         </div>
                     </td>
                 </tr>
@@ -188,37 +124,35 @@
 
     <ng-template #body let-employee>
         @if (loading()) {
-            <tr>
-                <td><p-skeleton width="2rem" height="1rem" borderRadius="16px" /></td>
-                <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
-                <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
-                <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
-                <td><p-skeleton width="8rem" height="1rem" borderRadius="16px" /></td>
-                <td>
-                    <div class="flex items-center justify-center">
-                        <p-skeleton width="2.2rem" height="2.2rem" borderRadius="100px" />
-                    </div>
-                </td>
-                <td>
-                    <div class="flex items-center justify-center">
-                        <p-skeleton width="2.2rem" height="2.2rem" borderRadius="100px" />
-                    </div>
-                </td>
-            </tr>
+                <tr>
+                    <td><p-skeleton width="10rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="8rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
+                    <td>
+                        <div class=" flex gap-2 p-[1px]">
+                            <p-skeleton width="2.3rem" height="2.3rem" borderRadius="4px" />
+                            <p-skeleton width="2.2rem" height="2.2rem" borderRadius="4px" />
+                        </div>
+                    </td>
+                </tr>
         } @else{
             <tr>
-                <td>{{ employee.number }}</td>
-                <td>{{ employee.first_name +" "+ employee.last_name }}</td>
-                <td>{{ employee.phone_number }}</td>
-                <td>{{ employee.email }}</td>
-                <td>{{ employee.roles }}</td>
+                <td><div class="font-medium">{{ employee.first_name +" "+ employee.last_name }}</div></td>
+                <td><div class="text-surface-500 dark:text-surface-500">{{ employee.roles }}</div></td>
+                <td><div class="text-surface-500 dark:text-surface-500">{{ employee.email }}</div></td>
                 <td>
-                    <button type="button" pButton iconOnly severity="secondary" rounded (click)="editEmp(employee)"><svg data-p-icon="user-edit" ></svg></button>
-                    <!-- <button type="button" pButton iconOnly severity="secondary" rounded (click)="empCurData.set(employee)"><svg data-p-icon="user-edit" ></svg></button> -->
+                    <div class="text-surface-500 dark:text-surface-500">
+                        <p-tag 
+                        [severity]="employee.account_status.toLowerCase()=='active'?'success':'danger'"
+                        [value]="employee.account_status.toLowerCase()" 
+                        />
+                        
+                    </div>
                 </td>
-                <td>
-                    <button type="button" pButton (click)="deleteEmp(employee)" iconOnly severity="secondary" rounded><svg data-p-icon="trash"></svg>
-                    </button>
+                <td class="flex gap-1">
+                    <button type="button" pButton variant="text" iconOnly severity="secondary"  (click)="editEmp(employee)"><svg data-p-icon="user-edit" ></svg></button>
+                    <button type="button" pButton variant="text" (click)="deleteEmp(employee)" iconOnly severity="secondary" ><svg data-p-icon="trash"></svg></button>
                 </td>
 
             </tr>

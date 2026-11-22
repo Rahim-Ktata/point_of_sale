@@ -96,6 +96,22 @@ export class AuthService {
             return false;
         }
     }
+
+    getEmpData(){
+        const payload = localStorage.getItem('token')?.split('.')[1];
+        if(!payload){
+            this.router.navigate(['/auth/login'])
+            return false;
+        }
+        const payload_decoded = atob(payload)
+        const payload_json = JSON.parse(payload_decoded);
+        return payload_json;
+    }
+
+    logOut(){
+        this.router.navigate(['/auth/login'])
+        localStorage.removeItem('token');
+    }
 }
 
 

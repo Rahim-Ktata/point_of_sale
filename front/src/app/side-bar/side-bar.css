@@ -1,22 +1,30 @@
 
-.maincontainer{
-    background-color: blue;
-    margin-top: 18px;
+.p-card{
+    box-shadow:none ;
+    border: 2px solid var(--p-form-field-border-color);
+    border-radius: 10px;
 }
 
-.p-sidebar-panel{
+.p-sidebar-header.right{
+    padding: 0 !important;
+}
+
+.p-sidebar-panel.right{
     /* width: 100px; */
     border-radius: 12px !important;
 }
+/* .p-avatar-image{
+    border-radius: 100px !important;
+} */
 .p-sidebar-layout{
     /* width: 100px; */
 }
-.p-sidebar{
+.p-sidebar.right{
     margin: 10px;
     /* this is defined as inline style, so u can't override it here,
     <p-sidebar style="--px-sidebar-width: 16rem; --px-sidebar-width-icon: 3rem;">
     that's why important is added */
-    --px-sidebar-width-icon: 4rem  !important;
+    --px-sidebar-width-icon: 5.5rem  !important;
 }
 
 .p-sidebar-aside{
@@ -27,8 +35,14 @@
 }
 
 .p-sidebar-menu-button{
+    margin-left: 16px;
+    margin-right: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 55px !important;
     /* margin:auto; */
-    padding: 0.7rem !important;
+    /* padding: 0.7rem !important; */
     border-radius: 6px;
     /* display: flex; */
     width: auto !important;
@@ -44,7 +58,6 @@
 
     /* width: 100px; */
     gap: 10px;
-    padding: 10px;
 }
 .p-sidebar-content{
 
