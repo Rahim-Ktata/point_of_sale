@@ -6,3 +6,4 @@ from .accountActivation import AccountActivation
 from .jwtBlacklist import JwtBlacklist
 from .resetPassword import ResetPassword
 from .error import Error
+from .product import Product

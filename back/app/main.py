@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Depends
 from app import crud
 from app.dependencies import DbDep, OauthDep
+from app.routers import product
 from app.utils.Oauth2 import get_current_active_emp
 from . import schemas
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,6 +16,7 @@ app.include_router(employee.router)
 app.include_router(employee_bulk_upload.router)
 app.include_router(auth.router)
 app.include_router(password_reset.router)
+app.include_router(product.router)
 
 
 app.add_middleware(

@@ -14,9 +14,15 @@ import { AuthService } from '../services/auth_service/auth-service';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { FormField } from '@angular/forms/signals';
 import { CardModule } from 'primeng/card';
+import { Box } from '@primeicons/angular/box';
+import { ShoppingCart } from '@primeicons/angular/shopping-cart';
+import { History } from '@primeicons/angular/history';
 
 @Component({
   imports: [
+    History,
+    ShoppingCart,
+    Box,
     SignOut,
     CardModule,
     SelectButtonModule,
@@ -68,6 +74,9 @@ export class SideBar {
   isDashboardActive = isActive('/home/dashboard',this.router)
   isCustomersActive = isActive('/home/customers',this.router)
   isEmployeesActive = isActive('/home/employees',this.router)
+  isStockActive = isActive('/home/stock',this.router)
+  isOrdersActive = isActive('/home/orders',this.router)
+  isSessionsActive = isActive('/home/sessions',this.router)
   
   isactive(path:string){
     console.log(this.isDashboardActive())

@@ -5,7 +5,7 @@ from datetime import date, datetime
 from typing import List
 
 from app.models.employee import Employee
-from app.schemas.common import MyBaseModel, Response
+from app.schemas.common import MyBaseModel, PagedResponse, Response
 from app.schemas.matchy import WrongCell
 
 
@@ -65,12 +65,6 @@ class EditEmployeeEntry(MyBaseModel):
     account_status : AccountStatus = AccountStatus.INACTIVE
     phone_number : str | None = None
     roles: List[Role]
-
-class PagedResponse(Response):
-    page_number: int
-    page_size: int
-    number_of_pages: int
-    total_records: int
 
 
 class GetAllEmployees(PagedResponse):

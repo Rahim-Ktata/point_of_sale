@@ -8,3 +8,4 @@ from .matchyComparer import Comparer
 from .matchyConditionProperty import ConditonProperty
 from .matchyFieldType import FieldType
 from .emailTemplates import EmailTemplate
+from .prod_category import ProductCategory

@@ -8,9 +8,11 @@ import { ActivateAccount } from './auth/activate-account/activate-account';
 import { adminGuard } from './guards/admin-guard';
 import { AccessDenied } from './auth/access-denied/access-denied';
 import { Dashboard } from './dashboard/dashboard';
-import { Customers } from './customers/customers';
 import { Layout } from './layout/layout';
 import { SideBar } from './side-bar/side-bar';
+import { Stock } from './stock/stock';
+import { Orders } from './orders/orders';
+import { Sessions } from './sessions/sessions';
 
 
 export const routes: Routes = [
@@ -50,7 +52,9 @@ export const routes: Routes = [
         children: [
             {path: 'employees', component: Employees, canActivate:[adminGuard]},
             {path: 'dashboard', component: Dashboard},
-            {path: 'customers', component: Customers},
+            {path: 'stock', component: Stock},
+            {path: 'orders', component: Orders},
+            {path: 'sessions', component: Sessions},
         ]
     },
     // {path: 'login', component: Layout, 

@@ -18,16 +18,18 @@
                                     <svg data-p-icon="th-large"></svg>
                                 </button>
                             <!-- </p-sidebar-menu-item> -->
-                            <!-- <p-sidebar-menu-item> -->
-                                <button pSidebarMenuButton [isActive]="isCustomersActive()" routerLink="/home/customers" pTooltip="Customers">
-                                    <svg data-p-icon="users"></svg>
-                                </button>
-                            <!-- </p-sidebar-menu-item> -->
-                            <!-- <p-sidebar-menu-item> -->
                                 <button pSidebarMenuButton  [isActive]="isEmployeesActive()" routerLink="/home/employees" pTooltip="Employees">
                                     <svg data-p-icon="briefcase"></svg>
                                 </button>
-                            <!-- </p-sidebar-menu-item> -->
+                                <button pSidebarMenuButton  [isActive]="isStockActive()" routerLink="/home/stock" pTooltip="Stock">
+                                    <svg data-p-icon="box"></svg>
+                                </button>
+                                <button pSidebarMenuButton  [isActive]="isOrdersActive()" routerLink="/home/orders" pTooltip="Orders">
+                                    <svg data-p-icon="shopping-cart"></svg>
+                                </button>
+                                <button pSidebarMenuButton  [isActive]="isSessionsActive()" routerLink="/home/sessions" pTooltip="Sessions">
+                                    <svg data-p-icon="history"></svg>
+                                </button>
                         </p-sidebar-menu>
 
                     </p-sidebar-content>

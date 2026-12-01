@@ -59,7 +59,7 @@ def get_all_employees(db: Session, skip: int = 0, limit: int = 100, filter: str 
         employees=employees_out,
         total_records=total_records,
         number_of_pages=number_of_pages,
-        stautus_code=200,
+        status_code=200,
         detail="employees retrieved successfully"
     )
 
