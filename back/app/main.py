@@ -21,11 +21,16 @@ app.include_router(product.router)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200"],
+    allow_origins=["http://localhost:4200","null"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get('/hi')
+def x():
+    return "Bonjour!Ceci est un test AJAX Le fichier texte a ete charge sans recharger la page"
+
 
 
 

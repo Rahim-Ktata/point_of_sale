@@ -18,6 +18,7 @@ class ProductInDB(MyBaseModel):
     unit_price : int
     description : str
     image_link : str
+    qte_in_stock : int
 
 
 class ProductPublic(ProductInDB):
@@ -35,6 +36,7 @@ class EditProductEntry(MyBaseModel):
     category : ProductCategory
     unit_price : int
     description : str
+    qte_in_stock : int
 
 class ProductCreateEntry(MyBaseModel):
     name : str  
@@ -42,6 +44,7 @@ class ProductCreateEntry(MyBaseModel):
     unit_price : int
     description : str
     image_link : str
+    qte_in_stock : int
 
 class ProductCreateResponse(Response):
     pass

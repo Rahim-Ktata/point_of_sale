@@ -1,1 +1,148 @@
-<p>stock works!</p>
+<p-toast />
+
+<!-- [()] banana in box is two way binding, the data shared between parent & child -->
+<!-- <app-add-emp-form (notify)="onNotify()" [(loading)]="loading" [(showAddEmpDialog)]="showAddEmpDialog"></app-add-emp-form>
+<app-edit-emp-form (notify)="onNotify()" [(loading)]="loading" [empCurData]="empCurData" [(showEditEmpDialog)]="showEditEmpDialog"></app-edit-emp-form>
+<app-delete-emp (notify)="onNotify()" [(loading)]="loading" [empCurData]="empCurData" [(showDeleteEmpDialog)]="showDeleteEmpDialog"></app-delete-emp>
+<app-matchy-comp (notify)="onNotify()" [(loading)]="loading" [(showImportEmpsDialog)]="showImportEmpsDialog"></app-matchy-comp> -->
+
+<h1 class="text-surface-700 dark:text-surface-0 font-semibold text-2xl lg:text-4xl mb-4">Stock</h1>
+<div class="flex justify-between mb-4">
+    <p-iconfield>
+        <p-inputicon>
+            <svg data-p-icon="search" ></svg>
+        </p-inputicon>
+        <input [formControl]="nameCtrl" pInputText placeholder="Employee name">
+    </p-iconfield>
+
+    <div class="flex gap-3">
+        <button type="button" pButton size="small" (click)="addProduct()">
+            <svg data-p-icon="plus" ></svg>
+            Add Product
+        </button>
+    </div>
+</div>
+
+<p-dataview #dv [value]="products()" [rows]="12" [paginator]="true" layout="grid">
+
+    <ng-template #emptymessage>
+        @if (loading()) {
+            @for (item of [1, 2, 3, 4, 5]; track item) {
+                <tr>
+                    <td><p-skeleton width="10rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="8rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
+                    <td>
+                        <div class=" flex gap-2 p-[1px]">
+                            <p-skeleton width="2.3rem" height="2.3rem" borderRadius="4px" />
+                            <p-skeleton width="2.2rem" height="2.2rem" borderRadius="4px" />
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        @else if (no_filter_results) {
+            <tr>
+                <td colspan="7">
+                    <div class="flex flex-col items-center justify-center gap-3 py-10 text-center">
+                        <div class="w-14 h-14 rounded-full bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
+                            <svg data-p-icon="search" [size]="28" class="text-surface-400 dark:text-surface-500" ></svg>
+                        </div>
+                        <div>
+                            <p class="m-0 font-semibold text-surface-900 dark:text-surface-0">No results found ! </p>
+                        </div>
+                        <button type="button" pButton size="small" (click)="addProduct()">
+                            <svg data-p-icon="plus" ></svg>
+                            Add employee
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        } @else{
+            <tr>
+                <td colspan="7">
+                    <div class="flex flex-col items-center justify-center gap-3 py-10 text-center">
+                        <div class="w-14 h-14 rounded-full bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
+                            <svg data-p-icon="id-card" [size]="28" class="text-surface-400 dark:text-surface-500" ></svg>
+                        </div>
+                        <div>
+                            <p class="m-0 font-semibold text-surface-900 dark:text-surface-0">No employees yet</p>
+                            <p class="mt-1 text-sm text-surface-500 dark:text-surface-400">Add your first employee to see it listed here.</p>
+                        </div>
+                        <button type="button" pButton size="small" (click)="addProduct()">
+                            <svg data-p-icon="plus" ></svg>
+                            Add employee
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        }
+    </ng-template>
+
+
+    <ng-template #grid let-items>
+
+
+        <div class="grid grid-cols-4 gap-x-4 gap-y-2 bg-surface-50 ">
+
+
+        @if (loading()) {
+            @for (item of [1, 2, 3, 4, 5]; track item) {
+
+                <div class="col-span-1 sm:col-span-1 md:col-span-1 xl:col-span-1  relative">
+                    <p-skeleton width="10rem" height="1rem" borderRadius="16px" />
+                </div>
+                <tr>
+                    <td><p-skeleton width="10rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="8rem" height="1rem" borderRadius="16px" /></td>
+                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
+                    <td>
+                        <div class=" flex gap-2 p-[1px]">
+                            <p-skeleton width="2.3rem" height="2.3rem" borderRadius="4px" />
+                            <p-skeleton width="2.2rem" height="2.2rem" borderRadius="4px" />
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        @else{
+
+            @for (product of items; track product.id) {
+                <div class="col-span-1 sm:col-span-1 md:col-span-1 xl:col-span-1  relative">
+                    <div class="mt-1 mr-1 absolute top-0 right-0 ">
+                        <button  type="button" pButton variant="text" iconOnly severity="secondary"  (click)="editProduct(product)"><svg data-p-icon="pen-to-square" [size]="18" ></svg></button>
+                    </div>
+                    <div class=" border border-surface-200 dark:border-surface-700 bg-surface-0 dark:bg-surface-900 rounded-sm flex " >
+                        <div class="bg-surface-50 flex justify-center rounded-sm p-4">
+                            <div class="relative mx-auto">
+                                <img class="block xl:block mx-auto rounded-border w-full" width="300" height="200" [src]="'/assets/walter.jpg'" [alt]="product.name" style="max-width: 300px" />
+                                <!-- <p-tag [value]="product.qte_in_stock" seve [severity]="getSeverity(product.qte_in_stock)" class="absolute dark:bg-surface-900!" [style.left.px]="4" [style.top.px]="4" [rounded]="true"></p-tag> -->
+                            </div>
+                        </div>
+                        <div class="pt-4 flex">
+                            <div class="flex flex-row justify-between products-start gap-2">
+                                <div>
+                                    <div class="font-medium mt-1">{{ product.name }}</div>
+                                    <div class="font-medium text-surface-500 dark:text-surface-400 text-sm">{{ product.category }}</div>
+                                    <div class="font-medium text-surface-500 dark:text-surface-400 text-sm">Stock:{{ product.qte_in_stock }} Units</div>
+                                    <div class="font-medium mt-2">${{ product.unit_price}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+
+
+
+        </div>
+
+
+
+
+
+    </ng-template>
+</p-dataview>

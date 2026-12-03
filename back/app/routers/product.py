@@ -1,4 +1,5 @@
 
+from fastapi import FastAPI, File, UploadFile
 from fastapi import APIRouter, Depends
 from app.dependencies import DbDep, OauthDep
 from app import crud, schemas, utils, enums
@@ -25,3 +26,15 @@ def edit_product(product_id: int, entry: schemas.EditProductEntry, db:DbDep, cur
 @router.post("/add_product", response_model=schemas.ProductCreateResponse)
 def add_product(product: schemas.ProductCreateEntry, db: DbDep, current_emp: OauthDep):
     return crud.create_product(db=db, product=product)
+
+
+
+
+@router.post("/files/")
+async def create_file(file: bytes = File()):
+    return {"file_size": len(file)}
+
+
+@router.post("/uploadfile/")
+async def create_upload_file(file: UploadFile):
+    return {"filename": file.filename}

@@ -15,3 +15,4 @@ class Product(Base):
     unit_price = Column(Integer, nullable=False)
     description = Column(String, nullable=False)
     image_link = Column(String, nullable=False)
+    qte_in_stock = Column(Integer, nullable=False)
