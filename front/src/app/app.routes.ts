@@ -33,8 +33,8 @@ export const routes: Routes = [
     { 
         path: '', 
         redirectTo: () => {
+            // TODO: check token expired or not
             const token = localStorage.getItem('token');
-            console.log(token);
             return token ? '/home/dashboard' : '/auth/login';
         }, 
         pathMatch: 'full' 

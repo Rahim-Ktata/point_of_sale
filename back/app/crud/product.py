@@ -1,24 +1,34 @@
 
-from app import models, schemas, utils, crud
+from app import models, schemas, utils, crud, enums
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
+from app.models.product import Product
 
-def get_all_products(db: Session, skip: int = 0, limit: int = 100, filter: str = ''):
+
+def get_all_products(db: Session, skip: int = 0, limit: int = 100, filter_category:enums.ProductCategory | None = None , filter_name:str = "" ):
     try:
-        if(filter == None):
+        # no filter
+        if(filter_category == None and filter_name == ""):
             products_db =  db.query(models.Product).offset(skip).limit(limit).all()
-        else: 
-            products_db =  db.query(models.Product).filter(models.Product.category == filter).offset(skip).limit(limit).all()
+            total_records = db.query(models.Product).count()
+        # category only
+        elif(filter_name==""): 
+            products_db =  db.query(models.Product).filter(models.Product.category == filter_category).offset(skip).limit(limit).all()
+            total_records =  db.query(models.Product).filter(models.Product.category == filter_category).count()
+        # name only
+        elif(filter_category== None): 
+            products_db =  db.query(models.Product).filter(models.Product.name.icontains(filter_name)).offset(skip).limit(limit).all()
+            total_records =  db.query(models.Product).filter(models.Product.name.icontains(filter_name)).count()
+        # both filters
+        else:
+            products_db =  db.query(models.Product).filter(models.Product.category == filter_category).filter(models.Product.name.icontains(filter_name)).offset(skip).limit(limit).all()
+            total_records =  db.query(models.Product).filter(models.Product.category == filter_category).filter(models.Product.name.icontains(filter_name)).count()
         products_out = []
         for product in products_db:
             product_data = product.__dict__
             products_out.append(schemas.ProductPublic(**product_data))
 
-        if(filter == None):
-            total_records = db.query(models.Product).count()
-        else:
-            total_records =  db.query(models.Product).filter(models.Product.category == filter).count()
 
         number_of_pages = total_records // limit
         if(total_records % limit):number_of_pages+=1
@@ -85,3 +95,22 @@ def create_product(db: Session, product: schemas.ProductCreateEntry):
         status_code=200,
         detail="Product added successfully"
     )
+
+
+
+
+def delete_product(db:Session, id:int):
+    # verify user with that id exist
+    try:
+        product = db.query(Product).filter(Product.id == id).first()
+        if(product is None):
+            return schemas.DeleteEmployeeResponse(detail="Product not found", status_code=400)
+
+        db.delete(product)
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        crud.add_error(db=db, text=str(e))
+        raise HTTPException(status_code=500, detail=utils.get_err_msg(str(e)))
+
+    return schemas.DeleteEmployeeResponse(detail="Product deleted successfully", status_code=200)

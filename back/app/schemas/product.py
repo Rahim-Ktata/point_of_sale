@@ -48,3 +48,6 @@ class ProductCreateEntry(MyBaseModel):
 
 class ProductCreateResponse(Response):
     pass
+
+class ProductDeleteResponse(Response):
+    pass

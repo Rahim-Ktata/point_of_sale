@@ -104,9 +104,10 @@ export class Employees implements OnInit{
       });
 
     // loading skeleton animation 
-    setTimeout(
-      ()=>this.getEmployees(0,15,''),1000
-    );
+    // setTimeout(
+    //   ()=>this.getEmployees(0,15,''),1000
+    // );
+    this.getEmployees(0,15,'')
   }
 
   getEmployees(skip:number, limit:number, filter:string):void{

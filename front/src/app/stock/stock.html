@@ -6,14 +6,42 @@
 <app-delete-emp (notify)="onNotify()" [(loading)]="loading" [empCurData]="empCurData" [(showDeleteEmpDialog)]="showDeleteEmpDialog"></app-delete-emp>
 <app-matchy-comp (notify)="onNotify()" [(loading)]="loading" [(showImportEmpsDialog)]="showImportEmpsDialog"></app-matchy-comp> -->
 
+
+<app-add-product-form (notify)="onNotify()" [(loading)]="loading" [(showAddProductDialog)]="showAddProductDialog"></app-add-product-form>
+<app-edit-product-form (notify)="onNotify()" [(loading)]="loading" [productCurData]="productCurData" [(showEditProductDialog)]="showEditProductDialog"></app-edit-product-form>
+
+
 <h1 class="text-surface-700 dark:text-surface-0 font-semibold text-2xl lg:text-4xl mb-4">Stock</h1>
 <div class="flex justify-between mb-4">
-    <p-iconfield>
-        <p-inputicon>
-            <svg data-p-icon="search" ></svg>
-        </p-inputicon>
-        <input [formControl]="nameCtrl" pInputText placeholder="Employee name">
-    </p-iconfield>
+    <div class="flex gap-4">
+        <p-iconfield>
+            <p-inputicon>
+                <svg data-p-icon="search" ></svg>
+            </p-inputicon>
+            <input [formControl]="nameCtrl" pInputText placeholder="Product name">
+        </p-iconfield>
+        <div class="flex justify-center">
+            <p-select 
+                [showClear]="true"
+                [options]="shared.product_categories"
+                [(ngModel)]="categoryFilter"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Category"
+                class="w-full md:w-24" 
+                class="w-full md:w-32 border-0! bg-transparent! shadow-none! p-0!"
+                [dt]="{focus:{ring:{width:'0px'}}}"
+                [pt]="{ dropdown: { class: 'hidden!' } }"
+            >
+                <ng-template #selectedItem>
+                    <span class="inline-flex items-center gap-1 bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 rounded-full ">
+                        <svg data-p-icon="tag"></svg>
+                        <span class="font-semibold">{{ categoryFilter() }}</span>
+                    </span>
+                </ng-template>
+            </p-select>
+        </div>
+    </div>
 
     <div class="flex gap-3">
         <button type="button" pButton size="small" (click)="addProduct()">
@@ -23,60 +51,70 @@
     </div>
 </div>
 
-<p-dataview #dv [value]="products()" [rows]="12" [paginator]="true" layout="grid">
+<p-dataview 
+    #dv 
+    [value]="products()" 
+    [rows]="12"
+    [paginator]="true" 
+    layout="grid"
+
+    [totalRecords]="total_records"
+    [first]="first"
+    [lazy]="true"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [paginator]="!loading()" [rows]="8" [rowsPerPageOptions]="[8, 12, 24]"
+    (onPage)="pageChange($event)"
+>
 
     <ng-template #emptymessage>
         @if (loading()) {
-            @for (item of [1, 2, 3, 4, 5]; track item) {
-                <tr>
-                    <td><p-skeleton width="10rem" height="1rem" borderRadius="16px" /></td>
-                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
-                    <td><p-skeleton width="8rem" height="1rem" borderRadius="16px" /></td>
-                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
-                    <td>
-                        <div class=" flex gap-2 p-[1px]">
-                            <p-skeleton width="2.3rem" height="2.3rem" borderRadius="4px" />
-                            <p-skeleton width="2.2rem" height="2.2rem" borderRadius="4px" />
+            <div class="grid grid-cols-4 gap-x-4 gap-y-2 bg-surface-50 ">
+            @for (item of [1, 2, 3, 4]; track item) {
+                <div class="col-span-1 sm:col-span-1 md:col-span-1 xl:col-span-1  ">
+                    <div class="p-5 border border-surface-200 dark:border-surface-700 bg-surface-0 dark:bg-surface-900 rounded-sm">
+                        <div class="flex flex-wrap justify-end gap-2">
+                            <p-skeleton width="2rem" height="1rem" />
                         </div>
-                    </td>
-                </tr>
+                        <div class="flex items-center gap-4 ">
+                            <p-skeleton width="30%" height="7rem" />
+                            <div class="flex flex-col items-center gap-4 ">
+                                <p-skeleton width="8rem" height="2rem" />
+                                <p-skeleton width="6rem" height="1rem" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
             }
+            </div>
         }
         @else if (no_filter_results) {
-            <tr>
-                <td colspan="7">
-                    <div class="flex flex-col items-center justify-center gap-3 py-10 text-center">
-                        <div class="w-14 h-14 rounded-full bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
-                            <svg data-p-icon="search" [size]="28" class="text-surface-400 dark:text-surface-500" ></svg>
-                        </div>
-                        <div>
-                            <p class="m-0 font-semibold text-surface-900 dark:text-surface-0">No results found ! </p>
-                        </div>
-                        <button type="button" pButton size="small" (click)="addProduct()">
-                            <svg data-p-icon="plus" ></svg>
-                            Add employee
-                        </button>
-                    </div>
-                </td>
-            </tr>
+            <div class="flex flex-col items-center justify-center gap-3 py-10 text-center">
+                <div class="w-14 h-14 rounded-full bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
+                    <svg data-p-icon="search" [size]="28" class="text-surface-400 dark:text-surface-500" ></svg>
+                </div>
+                <div>
+                    <p class="m-0 font-semibold text-surface-900 dark:text-surface-0">No results found ! </p>
+                </div>
+                <button type="button" pButton size="small" (click)="addProduct()">
+                    <svg data-p-icon="plus" ></svg>
+                    Add Product
+                </button>
+            </div>
         } @else{
-            <tr>
-                <td colspan="7">
-                    <div class="flex flex-col items-center justify-center gap-3 py-10 text-center">
-                        <div class="w-14 h-14 rounded-full bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
-                            <svg data-p-icon="id-card" [size]="28" class="text-surface-400 dark:text-surface-500" ></svg>
-                        </div>
-                        <div>
-                            <p class="m-0 font-semibold text-surface-900 dark:text-surface-0">No employees yet</p>
-                            <p class="mt-1 text-sm text-surface-500 dark:text-surface-400">Add your first employee to see it listed here.</p>
-                        </div>
-                        <button type="button" pButton size="small" (click)="addProduct()">
-                            <svg data-p-icon="plus" ></svg>
-                            Add employee
-                        </button>
-                    </div>
-                </td>
-            </tr>
+            <div class="flex flex-col items-center justify-center gap-3 py-10 text-center">
+                <div class="w-14 h-14 rounded-full bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
+                    <svg data-p-icon="box" [size]="28" class="text-surface-400 dark:text-surface-500" ></svg>
+                </div>
+                <div>
+                    <p class="m-0 font-semibold text-surface-900 dark:text-surface-0">No Products yet</p>
+                    <p class="mt-1 text-sm text-surface-500 dark:text-surface-400">Add your first product to see it listed here.</p>
+                </div>
+                <button type="button" pButton size="small" (click)="addProduct()">
+                    <svg data-p-icon="plus" ></svg>
+                    Add Product 
+                </button>
+            </div>
         }
     </ng-template>
 
@@ -88,27 +126,24 @@
 
 
         @if (loading()) {
-            @for (item of [1, 2, 3, 4, 5]; track item) {
-
-                <div class="col-span-1 sm:col-span-1 md:col-span-1 xl:col-span-1  relative">
-                    <p-skeleton width="10rem" height="1rem" borderRadius="16px" />
-                </div>
-                <tr>
-                    <td><p-skeleton width="10rem" height="1rem" borderRadius="16px" /></td>
-                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
-                    <td><p-skeleton width="8rem" height="1rem" borderRadius="16px" /></td>
-                    <td><p-skeleton width="5rem" height="1rem" borderRadius="16px" /></td>
-                    <td>
-                        <div class=" flex gap-2 p-[1px]">
-                            <p-skeleton width="2.3rem" height="2.3rem" borderRadius="4px" />
-                            <p-skeleton width="2.2rem" height="2.2rem" borderRadius="4px" />
+            @for (item of [1, 2, 3, 4]; track item) {
+                <div class="col-span-1 sm:col-span-1 md:col-span-1 xl:col-span-1  ">
+                    <div class="p-5 border border-surface-200 dark:border-surface-700 bg-surface-0 dark:bg-surface-900 rounded-sm">
+                        <div class="flex flex-wrap justify-end gap-2">
+                            <p-skeleton width="2rem" height="1rem" />
                         </div>
-                    </td>
-                </tr>
+                        <div class="flex items-center gap-4 ">
+                            <p-skeleton width="30%" height="7rem" />
+                            <div class="flex flex-col items-center gap-4 ">
+                                <p-skeleton width="8rem" height="2rem" />
+                                <p-skeleton width="6rem" height="1rem" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
             }
         }
         @else{
-
             @for (product of items; track product.id) {
                 <div class="col-span-1 sm:col-span-1 md:col-span-1 xl:col-span-1  relative">
                     <div class="mt-1 mr-1 absolute top-0 right-0 ">
@@ -135,14 +170,7 @@
                 </div>
             }
         }
-
-
-
         </div>
-
-
-
-
 
     </ng-template>
 </p-dataview>
