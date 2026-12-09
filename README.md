@@ -32,6 +32,6 @@ https://github.com/user-attachments/assets/27dae1f7-0280-4b79-a7d8-dd2620103385
  
 ## 🙏 Credits
  
-- **Raouf**, my coach, for his guidance and feedback.
-- **[Coding Bettounsi](<CHANNEL_URL>)** for the coaching and learning resources.
+- **[Raouf Ghrissi](https://github.com/RaoufGhrissi)**, my coach, for his guidance and feedback.
+- **[Coding Bettounsi](https://www.youtube.com/@CodingBeTounsi)** for the coaching and learning resources.
  
